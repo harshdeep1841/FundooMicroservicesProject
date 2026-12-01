@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+
+ARG APP_DLL=Fundoo.ApiGateway.dll
+
+ENV APP_DLL=${APP_DLL}
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ASPNETCORE_ENVIRONMENT=Production
+
+WORKDIR /app
+
+EXPOSE 8080
+
+COPY ./artifacts/gateway/ .
+
+ENTRYPOINT ["sh", "-c", "dotnet \"$APP_DLL\""]
