@@ -21,7 +21,6 @@ public class AuthService(
 {
     private static readonly TimeSpan RefreshTokenLifetime = TimeSpan.FromDays(30);
     private static readonly TimeSpan MaximumSessionLifetime = TimeSpan.FromDays(90);
-    private static readonly TimeSpan ConcurrentRefreshWindow = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan RefreshOperationLifetime =
         TimeSpan.FromMinutes(2);
     public async Task<Guid?> FindUserIdByEmailAsync(
